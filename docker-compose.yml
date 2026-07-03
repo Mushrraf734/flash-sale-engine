@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  # High-speed caching layer
+  redis:
+    image: redis:alpine
+    container_name: flash-redis
+    ports:
+      - "6379:6379"
+
+  # Asynchronous messaging queue
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: flash-queue
+    ports:
+      - "5672:5672"   # RabbitMQ App port
+      - "15672:15672" # RabbitMQ Management Dashboard
